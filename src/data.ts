@@ -4,8 +4,8 @@ import type { Customer, KnowledgeArticle, Project, Ticket } from "./types.js";
 export const customers: Customer[] = [
   {
     id: "cust_1001",
-    name: "Northstar Dental Group",
-    industry: "Dental services",
+    name: "Northstar Computer Systems Corp.",
+    industry: "IT systems integration",
     owner: "Maya Chen",
     plan: "Enterprise",
     health: "yellow"
@@ -23,7 +23,7 @@ export const customers: Customer[] = [
 export const projects: Project[] = [
   {
     customerId: "cust_1001",
-    implementation: "Identity and scheduling integration",
+    implementation: "Identity and device-management integration",
     status: "blocked",
     targetGoLive: "2027-01-15",
     blockers: [

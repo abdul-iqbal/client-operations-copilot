@@ -16,7 +16,7 @@ try {
   console.log(`Connected to MCP server. Tools (${tools.length}): ${tools.map((tool) => tool.name).join(", ")}`);
 
   const search = structured(
-    await client.callTool({ name: "search_customers", arguments: { query: "Northstar Dental" } })
+    await client.callTool({ name: "search_customers", arguments: { query: "Northstar Computer Systems" } })
   );
   const customerId = search.customers[0]?.id as string;
   if (!customerId) throw new Error("Demo customer could not be resolved.");

@@ -16,7 +16,7 @@ function setup() {
 test("customer search returns summary fields only", () => {
   const copilot = new ClientOperationsCopilot();
   assert.deepEqual(copilot.searchCustomers("Northstar"), [
-    { id: "cust_1001", name: "Northstar Dental Group", industry: "Dental services", health: "yellow" }
+    { id: "cust_1001", name: "Northstar Computer Systems Corp.", industry: "IT systems integration", health: "yellow" }
   ]);
 });
 
