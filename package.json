@@ -1,9 +1,20 @@
 {
   "name": "client-operations-copilot",
   "version": "0.1.0",
-  "private": true,
   "description": "A synthetic-data MCP portfolio prototype for evidence-grounded customer operations triage.",
+  "mcpName": "io.github.abdul-iqbal/client-operations-copilot",
   "type": "module",
+  "bin": {
+    "client-operations-copilot": "dist/src/server.js"
+  },
+  "files": [
+    "dist/src",
+    ".claude/skills/customer-request-triage/SKILL.md",
+    "server.json",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=22"
   },
@@ -12,8 +23,11 @@
     "start": "node dist/src/server.js",
     "demo": "npm run build --silent && node dist/src/demo.js",
     "eval": "npm run build --silent && node dist/evals/run.js",
+    "validate:skill": "node scripts/validate-skill.mjs",
     "test": "npm run build --silent && node --test dist/tests/*.test.js",
-    "check": "npm run build && npm test && npm run eval"
+    "check": "npm run build && npm run validate:skill && npm test && npm run eval",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.5.0",
@@ -24,5 +38,31 @@
     "@types/node": "26.6.12",
     "typescript": "7.0.2"
   },
-  "license": "MIT"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdul-iqbal/client-operations-copilot.git"
+  },
+  "homepage": "https://github.com/abdul-iqbal/client-operations-copilot#readme",
+  "bugs": {
+    "url": "https://github.com/abdul-iqbal/client-operations-copilot/issues"
+  },
+  "author": {
+    "name": "Abdul Iqbal",
+    "email": "abdul@aiwithabdul.com",
+    "url": "https://AIwithAbdul.com"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "typescript",
+    "human-in-the-loop",
+    "evaluation"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "packageManager": "npm@10.9.7"
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abdul-iqbal/client-operations-copilot",
+  "title": "Client Operations Copilot",
+  "description": "Investigates synthetic customer delays with evidence, approval gates, and audit history.",
+  "repository": {
+    "url": "https://github.com/abdul-iqbal/client-operations-copilot",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "client-operations-copilot",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
