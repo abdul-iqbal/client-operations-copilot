@@ -6,6 +6,12 @@ The prototype answers one narrow question: why is a customer implementation dela
 
 The investigation reads three synthetic systems, keeps their provenance separate, produces review-only communication, and can propose an internal engineering ticket. Creation is a separate, explicit, audited operation.
 
+### Web console boundary
+
+The Next.js console is a client-side portfolio surface over a browser-session simulation of the workflow. It demonstrates investigation sequencing, evidence presentation, drafting, the proposal/approval split, blocked approval attempts, and audit visibility without claiming a live connection to the MCP process or external business systems. Refreshing or resetting the page clears the session state.
+
+The console and MCP server intentionally share product semantics rather than runtime state. The MCP server remains the canonical executable integration and enforces evidence, sensitive-data, approval, replay, and audit rules in TypeScript. A production UI would call an authenticated backend that invokes those same policy boundaries instead of reimplementing them in the browser.
+
 ## Main decisions
 
 ### Keep policy outside the MCP adapter

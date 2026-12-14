@@ -20,22 +20,32 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "web:dev": "next dev",
+    "web:build": "next build",
+    "web:start": "next start",
     "start": "node dist/src/server.js",
     "demo": "npm run build --silent && node dist/src/demo.js",
     "eval": "npm run build --silent && node dist/evals/run.js",
     "validate:skill": "node scripts/validate-skill.mjs",
     "test": "npm run build --silent && node --test dist/tests/*.test.js",
-    "check": "npm run build && npm run validate:skill && npm test && npm run eval",
+    "check": "npm run build && npm run validate:skill && npm test && npm run eval && npm run web:build",
     "prepack": "npm run build",
     "prepublishOnly": "npm run check"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
     "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/server": "2.5.0",
+    "lucide-react": "1.91.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "typescript": "7.0.2"
   },
   "repository": {
