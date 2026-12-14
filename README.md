@@ -1,5 +1,7 @@
 # Client Operations Copilot
 
+[![Tests](https://github.com/abdul-iqbal/client-operations-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/abdul-iqbal/client-operations-copilot/actions/workflows/ci.yml)
+
 A working portfolio prototype showing how Claude can investigate a delayed customer implementation through a controlled MCP server. It connects to fictional CRM, service-desk, and approved-knowledge data; drafts grounded follow-up text; proposes an engineering ticket; requires explicit human approval before creation; and records the action in an audit log.
 
 This is a local prototype built with synthetic data. It is not a production client system, and it does not claim production security, availability, customer outcomes, or integration with a real CRM or ticketing platform.
@@ -74,6 +76,16 @@ claude
 ```
 
 The project-level `.mcp.json` points Claude Code to `dist/src/server.js`. The reusable Skill lives at `.claude/skills/customer-request-triage/SKILL.md` and should be discovered automatically by Claude Code.
+
+### Install the Skill separately
+
+The GitHub release includes `customer-request-triage-skill.zip` for importing into a supported Claude Skills surface. For Claude Code, you can instead copy the `customer-request-triage` directory into `~/.claude/skills/`.
+
+The Skill depends on the eight tools exposed by this MCP server. Installing the instructions without connecting the server does not provide CRM, service-desk, knowledge, drafting, approval, or audit capabilities.
+
+### Distribution metadata
+
+`server.json` describes the stdio package for the official MCP Registry under `io.github.abdul-iqbal/client-operations-copilot`. The registry is a distribution index; it does not convert this synthetic-data prototype into a hosted or production service.
 
 ## Evaluation approach
 
