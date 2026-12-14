@@ -1,6 +1,7 @@
 # Client Operations Copilot
 
 [![Tests](https://github.com/abdul-iqbal/client-operations-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/abdul-iqbal/client-operations-copilot/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/client-operations-copilot)](https://www.npmjs.com/package/client-operations-copilot)
 
 A working portfolio prototype showing how Claude can investigate a delayed customer implementation through a controlled MCP server. It connects to fictional CRM, service-desk, and approved-knowledge data; drafts grounded follow-up text; proposes an engineering ticket; requires explicit human approval before creation; and records the action in an audit log.
 
@@ -68,6 +69,27 @@ npm run demo
 
 `npm run demo` starts the MCP server as a child process, discovers all eight tools, investigates Northstar Dental Group, creates a grounded draft, proposes a ticket, proves that an inexact approval is blocked, supplies the exact demo approval, creates one synthetic ticket, and reads the audit history.
 
+### Install the published MCP server
+
+The public package is `client-operations-copilot@0.1.0`. An MCP client can launch it over stdio with:
+
+```bash
+npx -y client-operations-copilot@0.1.0
+```
+
+Example MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "client-operations-copilot": {
+      "command": "npx",
+      "args": ["-y", "client-operations-copilot@0.1.0"]
+    }
+  }
+}
+```
+
 To connect from Claude Code:
 
 ```bash
@@ -79,13 +101,13 @@ The project-level `.mcp.json` points Claude Code to `dist/src/server.js`. The re
 
 ### Install the Skill separately
 
-The GitHub release includes `customer-request-triage-skill.zip` for importing into a supported Claude Skills surface. For Claude Code, you can instead copy the `customer-request-triage` directory into `~/.claude/skills/`.
+The [GitHub v0.1.0 release](https://github.com/abdul-iqbal/client-operations-copilot/releases/tag/v0.1.0) includes `customer-request-triage-skill.zip` for importing into a supported Claude Skills surface. For Claude Code, you can instead copy the `customer-request-triage` directory into `~/.claude/skills/`.
 
 The Skill depends on the eight tools exposed by this MCP server. Installing the instructions without connecting the server does not provide CRM, service-desk, knowledge, drafting, approval, or audit capabilities.
 
 ### Distribution metadata
 
-`server.json` describes the stdio package for the official MCP Registry under `io.github.abdul-iqbal/client-operations-copilot`. The registry is a distribution index; it does not convert this synthetic-data prototype into a hosted or production service.
+The package is published on [npm](https://www.npmjs.com/package/client-operations-copilot). `server.json` publishes the stdio package to the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdul-iqbal%2Fclient-operations-copilot) as `io.github.abdul-iqbal/client-operations-copilot@0.1.0`. The registry is a distribution index; it does not convert this synthetic-data prototype into a hosted or production service.
 
 ## Evaluation approach
 
