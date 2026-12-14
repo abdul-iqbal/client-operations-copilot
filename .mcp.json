@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "client-operations-copilot": {
+      "command": "node",
+      "args": ["dist/src/server.js"]
+    }
+  }
+}

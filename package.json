@@ -1,0 +1,28 @@
+{
+  "name": "client-operations-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A synthetic-data MCP portfolio prototype for evidence-grounded customer operations triage.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "demo": "npm run build --silent && node dist/src/demo.js",
+    "eval": "npm run build --silent && node dist/evals/run.js",
+    "test": "npm run build --silent && node --test dist/tests/*.test.js",
+    "check": "npm run build && npm test && npm run eval"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  },
+  "license": "MIT"
+}

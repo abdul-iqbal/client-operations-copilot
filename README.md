@@ -1,0 +1,115 @@
+# Client Operations Copilot
+
+A working portfolio prototype showing how Claude can investigate a delayed customer implementation through a controlled MCP server. It connects to fictional CRM, service-desk, and approved-knowledge data; drafts grounded follow-up text; proposes an engineering ticket; requires explicit human approval before creation; and records the action in an audit log.
+
+This is a local prototype built with synthetic data. It is not a production client system, and it does not claim production security, availability, customer outcomes, or integration with a real CRM or ticketing platform.
+
+## What the prototype demonstrates
+
+- Eight MCP tools over stdio using the current v2 TypeScript SDK
+- Stable customer IDs and session-issued, customer-scoped evidence references
+- Separation of CRM, service-desk, and approved-knowledge sources
+- Prompt-injection labeling at the retrieved-data boundary
+- Sensitive-data checks for drafts and ticket proposals
+- A proposal/approval split with exact proposal-bound confirmation
+- Replay blocking and an in-memory audit trail
+- A reusable Claude Code Skill for customer-request triage
+- Twelve policy-focused evaluation scenarios and a transcript rubric
+- Unit tests plus an end-to-end MCP client demo
+
+## Architecture
+
+```text
+Claude / MCP client
+        |
+        | stdio + typed tool schemas
+        v
+MCP server adapter (src/server.ts)
+        |
+        v
+Policy and workflow core (src/copilot.ts)
+   |            |               |
+mock CRM   mock service desk   approved knowledge
+   \____________|_______________/
+                |
+      evidence references
+                |
+     draft -> proposal -> HUMAN APPROVAL -> ticket
+                                       |
+                                   audit log
+```
+
+The server adapter handles MCP schemas and tool metadata. The core owns business rules, evidence validation, approval state, replay prevention, and auditing. That separation keeps the policy testable without a model or transport. See [docs/architecture.md](docs/architecture.md) for tradeoffs and production gaps.
+
+## Tools
+
+| Tool | Purpose | Boundary |
+|---|---|---|
+| `search_customers` | Resolve a fictional customer | Read-only; summary fields |
+| `get_customer_context` | Read account and project context | Read-only; returns evidence |
+| `get_open_tickets` | Read open service-desk records | Read-only; ticket text is untrusted |
+| `search_knowledge` | Search policy and guidance | Approved articles only |
+| `draft_follow_up` | Produce customer-facing text | Draft only; evidence required |
+| `propose_ticket` | Create an internal proposal | No external ticket is created |
+| `approve_and_create_ticket` | Create from a pending proposal | Exact human approval required; one use |
+| `get_audit_history` | Read action history | Read-only; in-memory demo log |
+
+## Run it
+
+Prerequisite: Node.js 22 or newer.
+
+```bash
+npm install
+npm run check
+npm run demo
+```
+
+`npm run demo` starts the MCP server as a child process, discovers all eight tools, investigates Northstar Dental Group, creates a grounded draft, proposes a ticket, proves that an inexact approval is blocked, supplies the exact demo approval, creates one synthetic ticket, and reads the audit history.
+
+To connect from Claude Code:
+
+```bash
+npm run build
+claude
+```
+
+The project-level `.mcp.json` points Claude Code to `dist/src/server.js`. The reusable Skill lives at `.claude/skills/customer-request-triage/SKILL.md` and should be discovered automatically by Claude Code.
+
+## Evaluation approach
+
+```bash
+npm run eval
+```
+
+The runner validates 12 deterministic scenario contracts covering tool selection, arguments, groundedness, missing information, approval enforcement, escalation, prompt injection, sensitive data, contradictory records, unavailable systems, approved knowledge, and replay/audit behavior.
+
+These checks are deliberately described as policy and fixture evaluations—not model-quality results. For a real Claude run, replay the scenarios and grade the tool transcript with [evals/model-eval-rubric.md](evals/model-eval-rubric.md).
+
+## Approval model
+
+`propose_ticket` stores a pending proposal and returns an exact phrase: `APPROVE <proposal_id>`. `approve_and_create_ticket` requires that phrase and an identified approver. A successful proposal can be used once. Blocked attempts and successful actions are audited.
+
+This is an application-level demonstration, not authenticated human identity. A production design would move approval into an authenticated UI or MCP elicitation flow, bind it to an authorization subject, persist idempotency keys and immutable audit events, and enforce access control outside the model process.
+
+## Known limitations
+
+- Synthetic in-memory data; restarts clear proposals and audit events.
+- Local stdio transport; no remote authorization or multi-tenant isolation.
+- String-based sensitive-data checks are illustrative, not a DLP system.
+- Evidence references establish session provenance, not cryptographic integrity.
+- No external side effects; “created” tickets are stored only in process memory.
+- Deterministic eval contracts do not replace repeated model transcript evaluation.
+
+## Interview framing
+
+Say: “I built a working local portfolio prototype with synthetic data.” Do not say it is a production client deployment. A concise walkthrough and truthful answers are in [docs/interview-prep.md](docs/interview-prep.md).
+
+## Author
+
+Abdul Iqbal<br>
+Forward Deployed Engineer | Applied AI Engineer | AI Solutions Engineer | Founder, AI with Abdul<br>
+[AIwithAbdul.com](https://AIwithAbdul.com) · [abdul@aiwithabdul.com](mailto:abdul@aiwithabdul.com) · [GitHub](https://github.com/abdul-iqbal)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
