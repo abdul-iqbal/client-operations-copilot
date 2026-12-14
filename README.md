@@ -86,10 +86,10 @@ Then open `http://localhost:3000`. `npm run web:build` verifies the production w
 
 ### Install the published MCP server
 
-The public package is `client-operations-copilot@0.1.0`. An MCP client can launch it over stdio with:
+The public package is `client-operations-copilot@0.1.1`. An MCP client can launch it over stdio with:
 
 ```bash
-npx -y client-operations-copilot@0.1.0
+npx -y client-operations-copilot@0.1.1
 ```
 
 Example MCP client configuration:
@@ -99,7 +99,7 @@ Example MCP client configuration:
   "mcpServers": {
     "client-operations-copilot": {
       "command": "npx",
-      "args": ["-y", "client-operations-copilot@0.1.0"]
+      "args": ["-y", "client-operations-copilot@0.1.1"]
     }
   }
 }
@@ -116,13 +116,13 @@ The project-level `.mcp.json` points Claude Code to `dist/src/server.js`. The re
 
 ### Install the Skill separately
 
-The [GitHub v0.1.0 release](https://github.com/abdul-iqbal/client-operations-copilot/releases/tag/v0.1.0) includes `customer-request-triage-skill.zip` for importing into a supported Claude Skills surface. For Claude Code, you can instead copy the `customer-request-triage` directory into `~/.claude/skills/`.
+The [GitHub v0.1.1 release](https://github.com/abdul-iqbal/client-operations-copilot/releases/tag/v0.1.1) includes `customer-request-triage-skill.zip` for importing into a supported Claude Skills surface. For Claude Code, you can instead copy the `customer-request-triage` directory into `~/.claude/skills/`.
 
 The Skill depends on the eight tools exposed by this MCP server. Installing the instructions without connecting the server does not provide CRM, service-desk, knowledge, drafting, approval, or audit capabilities.
 
 ### Distribution metadata
 
-The package is published on [npm](https://www.npmjs.com/package/client-operations-copilot). `server.json` publishes the stdio package to the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdul-iqbal%2Fclient-operations-copilot) as `io.github.abdul-iqbal/client-operations-copilot@0.1.0`. The registry is a distribution index; it does not convert this synthetic-data prototype into a hosted or production service.
+The package is published on [npm](https://www.npmjs.com/package/client-operations-copilot). `server.json` publishes the stdio package to the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdul-iqbal%2Fclient-operations-copilot) as `io.github.abdul-iqbal/client-operations-copilot@0.1.1`. The registry is a distribution index; it does not convert this synthetic-data prototype into a hosted or production service.
 
 ## Evaluation approach
 
