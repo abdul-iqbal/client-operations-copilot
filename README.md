@@ -82,7 +82,7 @@ npm run web:dev
 
 Then open `http://localhost:3000`. `npm run web:build` verifies the production web build, and the top-level `npm run check` includes it.
 
-`npm run demo` starts the MCP server as a child process, discovers all eight tools, investigates Northstar Dental Group, creates a grounded draft, proposes a ticket, proves that an inexact approval is blocked, supplies the exact demo approval, creates one synthetic ticket, and reads the audit history.
+`npm run demo` starts the MCP server as a child process, discovers all eight tools, investigates Northstar Computer Systems Corp., creates a grounded draft, proposes a ticket, proves that an inexact approval is blocked, supplies the exact demo approval, creates one synthetic ticket, and reads the audit history.
 
 ### Install the published MCP server
 

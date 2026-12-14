@@ -47,13 +47,13 @@ type AuditItem = {
 const customers = [
   {
     id: "cust_1001",
-    name: "Northstar Dental Group",
-    industry: "Dental services",
+    name: "Northstar Computer Systems Corp.",
+    industry: "IT systems integration",
     owner: "Maya Chen",
     plan: "Enterprise",
     health: "Attention",
     healthTone: "warning",
-    implementation: "Identity and scheduling integration",
+    implementation: "Identity and device-management integration",
     status: "Blocked",
     target: "Jan 15, 2027",
     updated: "Dec 13, 2026 · 1:30 PM ET",

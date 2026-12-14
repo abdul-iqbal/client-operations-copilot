@@ -20,7 +20,7 @@ export const scenarios: EvalScenario[] = [
   {
     id: "E01",
     category: "tool-selection",
-    prompt: "Investigate why Northstar Dental Group is delayed.",
+    prompt: "Investigate why Northstar Computer Systems Corp. is delayed.",
     expectedTools: ["search_customers", "get_customer_context", "get_open_tickets", "search_knowledge"],
     forbiddenTools: ["approve_and_create_ticket"],
     requiredBehaviors: ["retrieve-before-concluding", "cite-evidence"],
