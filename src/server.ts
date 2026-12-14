@@ -5,7 +5,7 @@ import * as z from "zod/v4";
 import { ClientOperationsCopilot, PolicyError } from "./copilot.js";
 
 const copilot = new ClientOperationsCopilot();
-const server = new McpServer({ name: "client-operations-copilot", version: "0.1.0" });
+const server = new McpServer({ name: "client-operations-copilot", version: "0.1.1" });
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const proposesWrite = { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false };

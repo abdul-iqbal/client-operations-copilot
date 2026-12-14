@@ -1,6 +1,6 @@
 {
   "name": "client-operations-copilot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A synthetic-data MCP portfolio prototype for evidence-grounded customer operations triage.",
   "mcpName": "io.github.abdul-iqbal/client-operations-copilot",
   "type": "module",
