@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:15:18Z",
+  "title": "Design System: Client Operations Copilot",
+  "extensions": {
+    "colorMeta": {
+      "control-black": { "role": "primary", "displayName": "Control Black", "canonical": "#171717", "tonalRamp": ["#171717", "#262626", "#404040", "#666666", "#8a8a8a", "#b8b8b8", "#e5e5e5", "#fafafa"] },
+      "action-blue": { "role": "primary", "displayName": "Action Blue", "canonical": "#0068d6", "tonalRamp": ["#06233f", "#073d70", "#0055ad", "#0068d6", "#4c91dd", "#91bced", "#c8e1fb", "#eef6ff"] },
+      "verified-green": { "role": "secondary", "displayName": "Verified Green", "canonical": "#16784a", "tonalRamp": ["#0e271c", "#124832", "#14633f", "#16784a", "#4d9a72", "#83c9a7", "#bbe7cf", "#edf9f2"] },
+      "attention-amber": { "role": "secondary", "displayName": "Attention Amber", "canonical": "#946200", "tonalRamp": ["#2f2206", "#503700", "#735000", "#946200", "#bd8c27", "#dbb969", "#f3dfab", "#fff8e6"] },
+      "blocked-red": { "role": "secondary", "displayName": "Blocked Red", "canonical": "#b42318", "tonalRamp": ["#3b1511", "#6b1b14", "#912016", "#b42318", "#d35b52", "#e9958e", "#f5c3be", "#fff1f0"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Console Headline", "purpose": "Page and account identity." },
+      "body": { "displayName": "Operational Body", "purpose": "Evidence, explanations, and guidance." },
+      "label": { "displayName": "System Label", "purpose": "Compact metadata and section markers." }
+    },
+    "shadows": [
+      { "name": "overlay-ambient", "value": "0 10px 30px rgba(0,0,0,0.08)", "purpose": "Temporary mobile navigation elevation only." }
+    ],
+    "motion": [
+      { "name": "navigation-slide", "value": "transform 0.2s ease", "purpose": "Off-canvas mobile navigation; disabled under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact-desktop", "value": "1100px" },
+      { "name": "mobile-navigation", "value": "820px" },
+      { "name": "small-mobile", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Advances the current decision point.",
+      "html": "<button class=\"ds-btn-primary\">Run investigation</button>",
+      "css": ".ds-btn-primary{min-height:36px;border:1px solid var(--black);border-radius:8px;padding:0 13px;background:var(--black);color:#fff;font:600 12px 'Manrope Variable',sans-serif}.ds-btn-primary:hover{background:#000}.ds-btn-primary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supports a reversible or lower-priority action.",
+      "html": "<button class=\"ds-btn-secondary\">Reset demo</button>",
+      "css": ".ds-btn-secondary{min-height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 13px;background:#fff;color:var(--text);font:600 12px 'Manrope Variable',sans-serif}.ds-btn-secondary:hover{background:var(--surface-muted)}.ds-btn-secondary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-btn-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "description": "Communicates a compact semantic state.",
+      "html": "<span class=\"ds-chip\">Attention</span>",
+      "css": ".ds-chip{display:inline-flex;border:1px solid #f3dfab;border-radius:999px;padding:4px 8px;background:var(--amber-soft);color:var(--amber);font:700 10px/1.2 'Manrope Variable',sans-serif}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A flat bordered container for one operational concern.",
+      "html": "<section class=\"ds-panel\"><strong>Investigation workflow</strong><p>Evidence is retrieved before any draft or action.</p></section>",
+      "css": ".ds-panel{border:1px solid var(--border);border-radius:10px;background:#fff;padding:20px;color:var(--text);font-family:'Manrope Variable',sans-serif}.ds-panel strong{font-size:13px}.ds-panel p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Captures compact approval data.",
+      "html": "<input class=\"ds-input\" aria-label=\"Approver name\" placeholder=\"Approver name\">",
+      "css": ".ds-input{width:100%;height:38px;border:1px solid var(--border-strong);border-radius:8px;padding:0 10px;background:#fff;color:var(--text);font:400 12px 'Manrope Variable',sans-serif}.ds-input:hover{border-color:#a3a3a3}.ds-input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Navigation Item",
+      "kind": "nav",
+      "description": "Shows a selected workspace section without a colored stripe.",
+      "html": "<button class=\"ds-nav-item\" aria-current=\"page\">Overview</button>",
+      "css": ".ds-nav-item{width:100%;min-height:38px;border:0;border-radius:7px;padding:0 10px;background:#e9e9e9;color:var(--text);text-align:left;font:600 13px 'Manrope Variable',sans-serif}.ds-nav-item:hover{background:#eee}.ds-nav-item:focus-visible{outline:2px solid var(--blue);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Operations Control Plane",
+    "overview": "The interface is a calm, trustworthy control surface: dense enough for technical work, but never visually noisy. Hierarchy comes from alignment, borders, whitespace, and typographic weight rather than decorative effects.",
+    "keyCharacteristics": ["Compact, high-signal dashboard density", "Flat neutral surfaces separated by hairline borders", "One clear primary action per decision point", "Status color used sparingly and semantically", "Responsive navigation that preserves the core workflow"],
+    "rules": [
+      { "name": "The Semantic Accent Rule", "body": "An accent must communicate a state, link, or focus condition; otherwise use the neutral palette.", "section": "colors" },
+      { "name": "The Compact Hierarchy Rule", "body": "Increase weight before increasing size; this is an operations console, not a marketing page.", "section": "typography" },
+      { "name": "The Flat-by-Default Rule", "body": "Permanent surfaces use borders and tonal separation; shadows indicate temporary elevation.", "section": "elevation" }
+    ],
+    "dos": ["Do keep primary actions visually singular and adjacent to the decision they advance.", "Do label evidence sources and separate trusted policy from untrusted record text.", "Do retain explicit prototype, approval, and external-side-effect boundaries in the interface.", "Do use compact spacing and hairline structure to support fast scanning."],
+    "donts": ["Don't add gradients, decorative illustrations, glass effects, or ornamental shadows.", "Don't use semantic colors as decoration or as large background fields.", "Don't make the interface resemble a marketing landing page.", "Don't hide approval requirements behind ambiguous button copy."]
+  }
+}

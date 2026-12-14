@@ -5,7 +5,13 @@
 
 A working portfolio prototype showing how Claude can investigate a delayed customer implementation through a controlled MCP server. It connects to fictional CRM, service-desk, and approved-knowledge data; drafts grounded follow-up text; proposes an engineering ticket; requires explicit human approval before creation; and records the action in an audit log.
 
-This is a local prototype built with synthetic data. It is not a production client system, and it does not claim production security, availability, customer outcomes, or integration with a real CRM or ticketing platform.
+This is a portfolio prototype built with synthetic data. It is not a production client system, and it does not claim production security, availability, customer outcomes, or integration with a real CRM or ticketing platform.
+
+## Live operations console
+
+[Open the Client Operations Copilot console](https://client-operations-copilot.vercel.app) to walk through the same evidence-first workflow in a reviewable UI. The console lets you investigate either of two synthetic accounts, inspect CRM, service-desk, and approved-knowledge evidence, edit a customer follow-up draft, propose a ticket, prove that an inexact approval is blocked, supply the exact proposal-bound approval, and inspect the resulting session audit history.
+
+The hosted console is a browser-session demonstration adapter. It does not connect to real customer systems, send messages, authenticate an enterprise approver, or create an external ticket. The TypeScript MCP server remains the canonical integration artifact and enforces its own workflow rules independently.
 
 ## What the prototype demonstrates
 
@@ -19,6 +25,7 @@ This is a local prototype built with synthetic data. It is not a production clie
 - A reusable Claude Code Skill for customer-request triage
 - Twelve policy-focused evaluation scenarios and a transcript rubric
 - Unit tests plus an end-to-end MCP client demo
+- A responsive, accessible Next.js operations console deployed on Vercel
 
 ## Architecture
 
@@ -66,6 +73,14 @@ npm install
 npm run check
 npm run demo
 ```
+
+To run the web console locally:
+
+```bash
+npm run web:dev
+```
+
+Then open `http://localhost:3000`. `npm run web:build` verifies the production web build, and the top-level `npm run check` includes it.
 
 `npm run demo` starts the MCP server as a child process, discovers all eight tools, investigates Northstar Dental Group, creates a grounded draft, proposes a ticket, proves that an inexact approval is blocked, supplies the exact demo approval, creates one synthetic ticket, and reads the audit history.
 
