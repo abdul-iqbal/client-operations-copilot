@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/abdul-iqbal/client-operations-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/abdul-iqbal/client-operations-copilot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/client-operations-copilot)](https://www.npmjs.com/package/client-operations-copilot)
+[![M8ven Score](https://m8ven.ai/badge/mcp/abdul-iqbal-client-operations-copilot-f3p8ag?v=8ba7d22ffe1ff2b45f0ad8d24a413865)](https://m8ven.ai/mcp/abdul-iqbal-client-operations-copilot-f3p8ag?s=readme)
 
 A working portfolio prototype showing how Claude can investigate a delayed customer implementation through a controlled MCP server. It connects to fictional CRM, service-desk, and approved-knowledge data; drafts grounded follow-up text; proposes an engineering ticket; requires explicit human approval before creation; and records the action in an audit log.
 
